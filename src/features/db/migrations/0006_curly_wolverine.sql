@@ -1,0 +1,1 @@
+ALTER TABLE "user" ADD COLUMN "blog_email_subscribed" boolean DEFAULT false NOT NULL;

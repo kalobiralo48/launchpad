@@ -1,0 +1,408 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1024" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    
+    <linearGradient id="bg-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6F5F0" />
+      <stop offset="50%" stop-color="#F7F6F2" />
+      <stop offset="100%" stop-color="#EFECE4" />
+    </linearGradient>
+
+    
+    <radialGradient id="sunlight-right" cx="95%" cy="18%" r="45%">
+      <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#F7F2E2" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#F7F2E2" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="center-glow" cx="50%" cy="50%" r="44%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88" />
+      <stop offset="70%" stop-color="#F8F7F3" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#F8F7F3" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="bottom-fade" x1="0%" y1="78%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6F5F0" stop-opacity="0" />
+      <stop offset="100%" stop-color="#F6F5F0" stop-opacity="0.95" />
+    </linearGradient>
+
+    <linearGradient id="mountain-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C8D3E3" />
+      <stop offset="55%" stop-color="#EAD8CD" />
+      <stop offset="100%" stop-color="#F3E5D8" />
+    </linearGradient>
+
+    
+    <filter id="card-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="22" flood-color="#1E293B" flood-opacity="0.065" />
+      <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.03" />
+    </filter>
+
+    <filter id="card-shadow-soft" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#1E293B" flood-opacity="0.045" />
+    </filter>
+
+    
+    <filter id="bokeh-heavy" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16" />
+    </filter>
+    <filter id="bokeh-light" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" />
+    </filter>
+  </defs>
+
+  <style>
+    /* Prime/co-prime durations + negative phase offsets ensure patterns never visibly lock into a single loop */
+    @keyframes float-a {
+      0%, 100% { transform: translate(0px, 0px); }
+      35%      { transform: translate(-4px, -9px); }
+      70%      { transform: translate(5px, -4px); }
+    }
+    @keyframes float-b {
+      0%, 100% { transform: translate(0px, 0px); }
+      40%      { transform: translate(6px, -8px); }
+      75%      { transform: translate(-4px, -11px); }
+    }
+    @keyframes float-c {
+      0%, 100% { transform: translate(0px, 0px); }
+      30%      { transform: translate(-5px, -7px); }
+      65%      { transform: translate(4px, -12px); }
+    }
+    @keyframes float-d {
+      0%, 100% { transform: translate(0px, 0px); }
+      45%      { transform: translate(5px, -10px); }
+      80%      { transform: translate(-3px, -5px); }
+    }
+    @keyframes float-editor {
+      0%, 100% { transform: translate(0px, 0px); }
+      50%      { transform: translate(0px, -7px); }
+    }
+
+    @keyframes sway-left-plant {
+      0%, 100% { transform: rotate(0deg) translateX(0px); }
+      38%      { transform: rotate(1.6deg) translateX(4px); }
+      72%      { transform: rotate(-1.1deg) translateX(-3px); }
+    }
+    @keyframes sway-grass-1 {
+      0%, 100% { transform: rotate(0deg); }
+      42%      { transform: rotate(2.4deg); }
+      78%      { transform: rotate(-1.5deg); }
+    }
+    @keyframes sway-grass-2 {
+      0%, 100% { transform: rotate(0deg); }
+      35%      { transform: rotate(-2.1deg); }
+      70%      { transform: rotate(2.8deg); }
+    }
+    @keyframes sway-sprout {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      45%      { transform: rotate(-3.2deg) scale(1.015); }
+      80%      { transform: rotate(1.8deg) scale(0.995); }
+    }
+
+    @keyframes sun-breathe {
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50%      { opacity: 1; transform: scale(1.04); }
+    }
+
+    @keyframes wire-flow {
+      to { stroke-dashoffset: -120; }
+    }
+    @keyframes wire-flow-reverse {
+      to { stroke-dashoffset: 120; }
+    }
+
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 0.45; }
+      50%      { opacity: 1; }
+    }
+    @keyframes check-glow {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50%      { transform: scale(1.14); opacity: 1; }
+    }
+    @keyframes btn-press {
+      0%, 100% { fill: #2563EB; }
+      50%      { fill: #1D4ED8; }
+    }
+    @keyframes pill-highlight {
+      0%, 100% { stroke: #E2E8F0; fill: #F8FAFC; }
+      50%      { stroke: #93C5FD; fill: #EFF6FF; }
+    }
+
+    .anim-card-signin { animation: float-a 11s ease-in-out -3s infinite; }
+    .anim-card-db     { animation: float-b 13s ease-in-out -7s infinite; }
+    .anim-card-email  { animation: float-c 12s ease-in-out -5s infinite; }
+    .anim-card-comp   { animation: float-d 14s ease-in-out -9s infinite; }
+    .anim-card-editor { animation: float-editor 17s ease-in-out -6s infinite; }
+
+    .anim-foliage-left {
+      transform-origin: 20px 620px;
+      animation: sway-left-plant 15s ease-in-out -4s infinite;
+    }
+    .anim-grass-a {
+      transform-origin: 165px 185px;
+      animation: sway-grass-1 9.5s ease-in-out -2s infinite;
+    }
+    .anim-grass-b {
+      transform-origin: 180px 188px;
+      animation: sway-grass-2 11.5s ease-in-out -6s infinite;
+    }
+    .anim-sprout {
+      transform-origin: 52px 228px;
+      animation: sway-sprout 8.5s ease-in-out -3.5s infinite;
+    }
+
+    .anim-sun {
+      transform-origin: 1368px 184px;
+      animation: sun-breathe 19s ease-in-out -8s infinite;
+    }
+
+    .anim-wire-1 {
+      stroke-dasharray: 28 14 8 10;
+      animation: wire-flow 7.5s linear -1.5s infinite;
+    }
+    .anim-wire-2 {
+      stroke-dasharray: 42 16 10 12;
+      animation: wire-flow 9s linear -4s infinite;
+    }
+    .anim-wire-3 {
+      stroke-dasharray: 24 12 6 12;
+      animation: wire-flow-reverse 8.2s linear -2.2s infinite;
+    }
+
+    .anim-check {
+      transform-origin: 182px 31px;
+      animation: check-glow 6.5s ease-in-out -2s infinite;
+    }
+    .anim-db-dot { animation: pulse-soft 4.3s ease-in-out -1s infinite; }
+    .anim-row-1  { animation: pulse-soft 7.1s ease-in-out -0.5s infinite; }
+    .anim-row-2  { animation: pulse-soft 7.1s ease-in-out -2.3s infinite; }
+    .anim-row-3  { animation: pulse-soft 7.1s ease-in-out -4.1s infinite; }
+    .anim-row-4  { animation: pulse-soft 7.1s ease-in-out -5.9s infinite; }
+    .anim-btn    { animation: btn-press 5.7s ease-in-out -1.8s infinite; }
+    .anim-pill-1 { animation: pill-highlight 8.3s ease-in-out -1.2s infinite; }
+    .anim-pill-2 { animation: pill-highlight 8.3s ease-in-out -4.7s infinite; }
+    .anim-pill-3 { animation: pill-highlight 8.3s ease-in-out -7.1s infinite; }
+  </style>
+
+  
+  <rect width="1440" height="1024" fill="url(#bg-base)" />
+  <rect width="1440" height="1024" fill="url(#sunlight-right)" class="anim-sun" />
+
+  
+  <g opacity="0.45" filter="url(#bokeh-heavy)" class="anim-sun">
+    <rect x="1310" y="60" width="150" height="340" rx="8" fill="#FFFDF7" />
+    <rect x="1378" y="60" width="10" height="340" fill="#E4DFD3" />
+    <rect x="1310" y="210" width="150" height="10" fill="#E4DFD3" />
+  </g>
+
+  
+  <g filter="url(#bokeh-heavy)" opacity="0.65" class="anim-foliage-left">
+    <path d="M-20,620 C20,520 55,390 40,260 C35,200 10,140 -15,100" stroke="#A3B092" stroke-width="14" fill="none" stroke-linecap="round" />
+    <ellipse cx="45" cy="145" rx="22" ry="68" transform="rotate(-28 45 145)" fill="#8B9B78" />
+    <ellipse cx="88" cy="215" rx="24" ry="74" transform="rotate(34 88 215)" fill="#9AA886" />
+    <ellipse cx="18" cy="255" rx="20" ry="62" transform="rotate(-38 18 255)" fill="#7F8F6D" />
+    <ellipse cx="96" cy="315" rx="26" ry="78" transform="rotate(42 96 315)" fill="#8D9D7A" />
+    <ellipse cx="22" cy="365" rx="22" ry="65" transform="rotate(-32 22 365)" fill="#9AA886" />
+    <ellipse cx="82" cy="430" rx="24" ry="72" transform="rotate(38 82 430)" fill="#7F8F6D" />
+    <ellipse cx="16" cy="485" rx="20" ry="58" transform="rotate(-26 16 485)" fill="#8D9D7A" />
+    <ellipse cx="64" cy="545" rx="22" ry="64" transform="rotate(30 64 545)" fill="#9AA886" />
+  </g>
+
+  
+
+  
+  <g transform="translate(477.5, 342)">
+    <g class="anim-card-editor" filter="url(#card-shadow-soft)" opacity="0.62">
+      <rect width="485" height="340" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+      
+      <text x="32" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748B">+ New post</text>
+      <rect x="398" y="25" width="56" height="22" rx="11" fill="#2563EB" opacity="0.75" />
+      <text x="426" y="39" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="#FFFFFF">Publish</text>
+      <line x1="32" y1="60" x2="454" y2="60" stroke="#F1F5F9" stroke-width="1" />
+      
+      <text x="32" y="80" font-family="Georgia, serif" font-size="11" fill="#94A3B8">Normal</text>
+      <text x="92" y="80" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#94A3B8">B</text>
+      <text x="112" y="80" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#94A3B8">I</text>
+      <text x="130" y="80" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-decoration="underline" fill="#94A3B8">U</text>
+      <text x="152" y="80" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#94A3B8">&lt;/&gt;</text>
+      <line x1="32" y1="92" x2="454" y2="92" stroke="#F1F5F9" stroke-width="1" />
+
+      
+      <text x="32" y="132" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-size="23" fill="#475569">Building better</text>
+      <text x="32" y="158" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-size="23" fill="#475569">products, together.</text>
+
+      
+      <g transform="translate(32, 182)">
+        <rect width="315" height="126" rx="8" fill="url(#mountain-grad)" />
+        <path d="M0,126 L75,68 L135,98 L215,48 L315,112 L315,126 Z" fill="#CBD5E1" opacity="0.65" />
+        <path d="M95,126 L185,62 L265,105 L315,88 L315,126 Z" fill="#94A3B8" opacity="0.4" />
+      </g>
+
+      
+      <g transform="translate(362, 108)">
+        <text x="64" y="12" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#3B82F6">Edit</text>
+        <line x1="0" y1="22" x2="90" y2="22" stroke="#F1F5F9" stroke-width="1" />
+        <rect x="0" y="34" width="38" height="32" rx="5" fill="#94A3B8" opacity="0.45" />
+        <rect x="44" y="34" width="44" height="6" rx="3" fill="#CBD5E1" class="anim-row-1" />
+        <rect x="44" y="46" width="32" height="5" rx="2.5" fill="#E2E8F0" class="anim-row-2" />
+        <rect x="0" y="82" width="88" height="6" rx="3" fill="#E2E8F0" class="anim-row-3" />
+        <rect x="0" y="96" width="70" height="6" rx="3" fill="#E2E8F0" class="anim-row-4" />
+        <rect x="0" y="110" width="80" height="6" rx="3" fill="#E2E8F0" class="anim-row-1" />
+        <rect x="0" y="132" width="88" height="22" rx="5" fill="#F8FAFC" stroke="#E2E8F0" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g transform="translate(150, 298)">
+    <g class="anim-card-signin" filter="url(#card-shadow)">
+      <rect width="228" height="174" rx="14" fill="#FFFFFF" fill-opacity="0.92" stroke="#E5E7EB" stroke-width="1" />
+      
+      <g transform="translate(20, 22)" stroke="#334155" stroke-width="1.5" fill="none">
+        <rect x="2" y="7" width="11" height="9" rx="2" />
+        <path d="M4.5,7 V4.5 a3,3 0 0 1 6,0 V7" />
+      </g>
+      <text x="42" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Sign in</text>
+      <text x="20" y="54" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#64748B">Use a passkey or your email</text>
+
+      
+      <rect x="20" y="70" width="188" height="34" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" class="anim-pill-1" />
+      <g transform="translate(30, 81)" stroke="#475569" stroke-width="1.3" fill="none">
+        <circle cx="5" cy="4" r="2.5" />
+        <path d="M1,11 c0,-2.5 8,-2.5 8,0" />
+        <path d="M10,6 h3 m-1.5,0 v2" />
+      </g>
+      <text x="49" y="91" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="#334155">Continue with passkeys</text>
+      <path d="M194,84 l3,3 l-3,3" stroke="#94A3B8" stroke-width="1.4" fill="none" stroke-linecap="round" />
+
+      
+      <rect x="20" y="114" width="188" height="34" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" opacity="0.65" />
+      <g transform="translate(30, 125)" stroke="#94A3B8" stroke-width="1.3" fill="none">
+        <rect x="1" y="2" width="11" height="8" rx="1.5" />
+        <path d="M1.5,2.5 L6.5,6.5 L11.5,2.5" />
+      </g>
+      <text x="49" y="135" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#94A3B8">Continue with email</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(150, 500)">
+    <g class="anim-card-db" filter="url(#card-shadow)">
+      <rect width="215" height="196" rx="14" fill="#FFFFFF" fill-opacity="0.92" stroke="#E5E7EB" stroke-width="1" />
+      
+      <g transform="translate(22, 24)" stroke="#334155" stroke-width="1.4" fill="none">
+        <ellipse cx="7" cy="3.5" rx="5.5" ry="2.2" />
+        <path d="M1.5,3.5 v4.5 c0,1.2 2.5,2.2 5.5,2.2 s5.5,-1 5.5,-2.2 V3.5" />
+        <path d="M1.5,8 v4.5 c0,1.2 2.5,2.2 5.5,2.2 s5.5,-1 5.5,-2.2 V8" />
+      </g>
+      <text x="44" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Database</text>
+
+      
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">
+        <circle cx="26" cy="67" r="2.2" fill="#3B82F6" class="anim-db-dot" />
+        <text x="36" y="70" fill="#334155" class="anim-row-1">users</text>
+        <text x="192" y="70" text-anchor="end" fill="#94A3B8">table</text>
+        <line x1="22" y1="82" x2="193" y2="82" stroke="#F1F5F9" stroke-width="1" />
+
+        <text x="36" y="99" fill="#334155" class="anim-row-2">id</text>
+        <text x="192" y="99" text-anchor="end" fill="#94A3B8">uuid</text>
+        <line x1="22" y1="111" x2="193" y2="111" stroke="#F1F5F9" stroke-width="1" />
+
+        <text x="36" y="128" fill="#334155" class="anim-row-3">email</text>
+        <text x="192" y="128" text-anchor="end" fill="#94A3B8">text</text>
+        <line x1="22" y1="140" x2="193" y2="140" stroke="#F1F5F9" stroke-width="1" />
+
+        <text x="36" y="157" fill="#334155" class="anim-row-4">created_at</text>
+        <text x="192" y="157" text-anchor="end" fill="#94A3B8">timestamp</text>
+      </g>
+    </g>
+  </g>
+
+  
+  <g transform="translate(1062, 316)">
+    <g class="anim-card-email" filter="url(#card-shadow)">
+      <rect width="218" height="156" rx="14" fill="#FFFFFF" fill-opacity="0.92" stroke="#E5E7EB" stroke-width="1" />
+      
+      <g transform="translate(22, 25)" stroke="#334155" stroke-width="1.5" fill="none">
+        <rect x="1" y="2" width="14" height="10" rx="2" />
+        <path d="M1.5,3 L8,8 L14.5,3" />
+      </g>
+      <text x="46" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Send email</text>
+
+      
+      <g class="anim-check">
+        <circle cx="182" cy="31" r="8" fill="#DCFCE7" />
+        <path d="M178.5,31 l2.2,2.2 l4.3,-4.3" stroke="#22C55E" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <text x="22" y="56" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#64748B">Your message has been sent</text>
+      <line x1="22" y1="74" x2="196" y2="74" stroke="#F1F5F9" stroke-width="1" />
+    </g>
+  </g>
+
+  
+  <g transform="translate(1062, 500)">
+    <g class="anim-card-comp" filter="url(#card-shadow)">
+      <rect width="232" height="196" rx="14" fill="#FFFFFF" fill-opacity="0.95" stroke="#E5E7EB" stroke-width="1" />
+      
+      <g transform="translate(22, 23)" stroke="#334155" stroke-width="1.4" fill="none">
+        <rect x="1" y="1" width="5" height="5" rx="1" />
+        <rect x="8" y="1" width="5" height="5" rx="1" />
+        <rect x="1" y="8" width="5" height="5" rx="1" />
+        <rect x="8" y="8" width="5" height="5" rx="1" />
+      </g>
+      <text x="44" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Components</text>
+
+      
+      <rect x="22" y="56" width="88" height="36" rx="8" fill="#2563EB" class="anim-btn" />
+      <text x="66" y="78" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF">Button</text>
+
+      <rect x="122" y="56" width="88" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" class="anim-pill-1" />
+      <text x="166" y="78" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748B">Input</text>
+
+      <rect x="22" y="104" width="88" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" class="anim-pill-2" />
+      <text x="66" y="126" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">Card</text>
+
+      <rect x="122" y="104" width="88" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" class="anim-pill-3" />
+      <text x="166" y="126" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">Badge</text>
+    </g>
+  </g>
+
+  
+  <rect width="1440" height="1024" fill="url(#center-glow)" />
+
+  
+  <g fill="none" stroke-linecap="round">
+    
+    <path d="M136,465 C112,420 124,370 150,356" stroke="#3B82F6" stroke-width="1.5" opacity="0.22" />
+    <path d="M136,465 C112,420 124,370 150,356" stroke="#3B82F6" stroke-width="1.6" opacity="0.75" class="anim-wire-1" />
+
+    
+    <path d="M276,478 C335,488 405,468 442,425" stroke="#3B82F6" stroke-width="1.5" opacity="0.24" />
+    <path d="M276,478 C335,488 405,468 442,425" stroke="#3B82F6" stroke-width="1.7" opacity="0.85" class="anim-wire-2" />
+
+    
+    <path d="M1002,478 C1032,488 1054,472 1062,442" stroke="#3B82F6" stroke-width="1.5" opacity="0.22" />
+    <path d="M1002,478 C1032,488 1054,472 1062,442" stroke="#3B82F6" stroke-width="1.6" opacity="0.78" class="anim-wire-3" />
+  </g>
+
+  
+  <g transform="translate(1240, 445)">
+    
+    <ellipse cx="145" cy="245" rx="52" ry="68" fill="#DEDAD0" filter="url(#bokeh-heavy)" opacity="0.7" />
+    
+    <g stroke="#5F6D54" stroke-width="4" stroke-linecap="round" filter="url(#bokeh-light)" opacity="0.75">
+      <line x1="158" y1="185" x2="162" y2="28" class="anim-grass-a" />
+      <line x1="170" y1="185" x2="188" y2="35" class="anim-grass-b" />
+      <line x1="180" y1="188" x2="210" y2="58" class="anim-grass-a" />
+    </g>
+    
+    <g filter="url(#bokeh-light)" class="anim-sprout">
+      <path d="M48,228 C38,195 36,162 46,138 C52,165 54,198 52,228 Z" fill="#9BB85B" />
+      <path d="M52,228 C64,196 82,168 102,148 C88,176 72,204 56,228 Z" fill="#A9C667" />
+      <path d="M55,230 C76,214 98,204 118,198 C98,214 78,224 58,232 Z" fill="#8EAD4E" />
+    </g>
+  </g>
+
+  
+  <rect width="1440" height="1024" fill="url(#bottom-fade)" />
+</svg>
